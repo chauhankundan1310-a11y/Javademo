@@ -14,7 +14,7 @@ public class FlightFunction {
 	static double discount = 0.0;
 	
 	static double calculateFinalTicketFare(double percent) {
-		discount = percent;
+//		discount = percent;
 		double amountTopay = bookingPrice - bookingPrice*discount/100;
 		return amountTopay;
 	}
@@ -35,9 +35,30 @@ public class FlightFunction {
 		sc.nextLine();
 		
 		passengerCategory = sc.nextLine();
+		if (noOfPassengers > 0 && noOfPassengers <=5) {
 		bookingPrice = noOfPassengers * ticketPrice;
+		switch(passengerCategory) {
+		case "regular":
+			discount = 5.0;
+			break;
+		
+		case "Student":
+			discount = 10.0;
+			break;
+			
+		case "armed forced":
+			discount = 20.0;
+			break;
+			
+			default :
+				System.err.println("please Provide valid Category");
+		
+		}
 		bookingStatus = true;
-		System.out.println("Thank you for Providing details.");
+		}else {
+			System.err.println("Your booking cannot be processed, as number of passengers must be 1 to 5");
+			bookingPrice = 0;
+		}
 		sc.close();
 	}
 	static void displayBookigInformation() {
@@ -55,11 +76,13 @@ public class FlightFunction {
 		setBookingDetails();
 		
 		finalTicketPrice = calculateFinalTicketFare(5.0);
+		if(bookingStatus) {
 		System.out.println("You need to pay rupees Rs. " + finalTicketPrice);
 		bookingStatus= true;
 		System.out.println("Your booking is confirmed!");
 		
 		displayBookigInformation();
+		}
 		
 		
 	}
