@@ -1,47 +1,41 @@
 package com.itvedant.firstproject;
 
+class student{
+	int roll;
+	
+	String name;
+	
+	static String college = "ITV";
+	
+	static void change() {
+		college = "It Vedant";
+		
+	}
+	
+	student(int r, String n){
+		roll = r;
+		name = n;
+	}
+	void display() {
+		System.out.println(roll + " "+ name+" " + college);
+	}
+}
+
+
 public class Practice {
 	public static void main(String[] args) {
-//		int num1 = 24568;
-//		int num2 = 45679;
-//		
-//		int sum = num1 + num2;
-//		
-//		System.out.println(sum);
-//		
-//		int sub = num2 - num1;
-//		
-//		System.out.println(sub);
-//		
-//		int a = 45;
-//		
-//		int b = 40;
-//		
-//		System.out.println(a != b);
-//		
-//		int a = 10;
-//		int b = 5;
-//		int c = 20;
-//		
-//		System.out.println(a > b && c >a);
-//		
-//		System.out.println(a < b || c > a);
-//		
-//		System.out.println(!(a > b));
 		
-		int a = 5;
-		int b = 3;
+		student.change();
 		
-		System.out.println("a & b =" + (a&b));
+		student s1 = new student(10, "Kundan");
+		student s2 = new student(11,"Tabiz");
+		student s3 = new student(12,"shiva");
 		
-		System.out.println("a | b =" + (a | b));
+		s1.display();
+		s2.display();
+		s3.display();
 		
-		System.out.println("a^b = " + (a^b));
-		
-		System.out.println("~a =" + (~a));
-//		
-		
-		
+//				
 	}
 
 }
