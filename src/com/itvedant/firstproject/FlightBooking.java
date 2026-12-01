@@ -34,7 +34,7 @@ public class FlightBooking {
 		System.out.println("Following passengers are travelling from " + source + "to " + destination);
 		
 		for ( byte i = 0; i<noOfPassengers; i++) {
-			System.out.println("passenger name: "+ passengerNames[i] + " , Age: " + passangerAge[i]);
+			System.out.println("passenger name: "+ passengerNames[i] + ", Age: " + passangerAge[i]);
 		}
 		
 			}
